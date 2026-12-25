@@ -23,8 +23,8 @@ with deployment target **iOS 9.3**.
 ## Get the .deb files (no Mac needed)
 
 The repo has a GitHub Actions workflow (`.github/workflows/build.yml`) that
-compiles all three tweaks in the cloud using Theos + Docker and uploads the
-`.deb` packages as **downloadable artifacts**.
+compiles all three tweaks in the cloud using Theos on a Linux runner (no Mac
+needed) and uploads the `.deb` packages as **downloadable artifacts**.
 
 1. Make sure this repo is pushed to GitHub (`OnyxSoul-1/toolsjb`). The workflow
    runs automatically on push to this branch, or you can trigger it manually:
