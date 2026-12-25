@@ -1,4 +1,4 @@
-=== CI diagnostics for run 51694778648 (Fri Dec 25 00:35:28 UTC 2026) ===
+=== CI diagnostics for run 51695076304 (Fri Dec 25 00:37:40 UTC 2026) ===
 --- runner ---
 Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
 PRETTY_NAME="Ubuntu 24.04.5 LTS"
@@ -6,7 +6,7 @@ NAME="Ubuntu"
 --- toolchain layout ---
 linux
 --- clang:  ---
-/home/runner/work/_temp/4f8d779f-7a3c-4025-bdb5-7df15257cb2c.sh: line 7: : command not found
+/home/runner/work/_temp/2e3ff0fe-c4df-4fb4-a329-bdae6a5a7d3d.sh: line 7: : command not found
 --- missing libs for clang ---
 (none)
 --- sdks ---
@@ -25,7 +25,7 @@ iPhoneOS9.3.sdk
 --- built .deb info ---
 ##### tweaks/DarkMode/packages/com.darkmode.tweak_1.0.0_iphoneos-arm.deb
  new Debian package, version 2.0.
- size 7766 bytes: control archive=391 bytes.
+ size 7758 bytes: control archive=391 bytes.
      370 bytes,    10 lines      control
  Package: com.darkmode.tweak
  Name: DarkMode
@@ -37,20 +37,54 @@ iPhoneOS9.3.sdk
  Architecture: iphoneos-arm
  Version: 1.0.0
  Installed-Size: 172
-drwxr-xr-x 0/root            0 2026-12-25 00:35 .
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library/MobileSubstrate
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries
--rwxr-xr-x 0/root       135024 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries/DarkMode.dylib
--rw-r--r-- 0/root           54 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries/DarkMode.plist
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader/Preferences
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader/Preferences/DarkMode.bundle
--rw-r--r-- 0/root          468 2026-12-25 00:35 Library/PreferenceLoader/Preferences/DarkMode.bundle/Root.plist
--rw-r--r-- 0/root          182 2026-12-25 00:35 Library/PreferenceLoader/Preferences/DarkMode.bundle/entry.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:37 .
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries
+-rwxr-xr-x 0/root       135024 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/DarkMode.dylib
+-rw-r--r-- 0/root           54 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/DarkMode.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences/DarkMode.bundle
+-rw-r--r-- 0/root          468 2026-12-25 00:37 Library/PreferenceLoader/Preferences/DarkMode.bundle/Root.plist
+-rw-r--r-- 0/root          182 2026-12-25 00:37 Library/PreferenceLoader/Preferences/DarkMode.bundle/entry.plist
+##### tweaks/LegacyHTML/packages/com.legacyhtml.tweak_1.0.0_iphoneos-arm.deb
+ new Debian package, version 2.0.
+ size 10860 bytes: control archive=409 bytes.
+     402 bytes,    10 lines      control
+ Package: com.legacyhtml.tweak
+ Name: LegacyHTML
+ Description: Xen HTML style widget engine for legacy iOS 9 (32-bit). Shows HTML/JS widgets such as locktimeX on the Lock Screen and Home Screen.
+ Maintainer: toolsjb <toolsjb@localhost>
+ Author: toolsjb
+ Section: Tweaks
+ Depends: firmware (>= 9.0), mobilesubstrate (>= 0.9.5000), preferenceloader
+ Architecture: iphoneos-arm
+ Version: 1.0.0
+ Installed-Size: 212
+drwxr-xr-x 0/root            0 2026-12-25 00:37 .
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries
+-rwxr-xr-x 0/root       135392 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/LegacyHTML.dylib
+-rw-r--r-- 0/root           93 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/LegacyHTML.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences/LegacyHTML.bundle
+-rw-r--r-- 0/root          774 2026-12-25 00:37 Library/PreferenceLoader/Preferences/LegacyHTML.bundle/Root.plist
+-rw-r--r-- 0/root          242 2026-12-25 00:37 Library/PreferenceLoader/Preferences/LegacyHTML.bundle/entry.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:36 var
+drwxr-xr-x 0/root            0 2026-12-25 00:36 var/mobile
+drwxr-xr-x 0/root            0 2026-12-25 00:36 var/mobile/Library
+drwxr-xr-x 0/root            0 2026-12-25 00:36 var/mobile/Library/LegacyHTML
+drwxr-xr-x 0/root            0 2026-12-25 00:36 var/mobile/Library/LegacyHTML/locktimeX
+-rw-r--r-- 0/root          347 2026-12-25 00:37 var/mobile/Library/LegacyHTML/locktimeX/WidgetInfo.plist
+-rw-r--r-- 0/root          730 2026-12-25 00:36 var/mobile/Library/LegacyHTML/locktimeX/index.html
+-rw-r--r-- 0/root         1944 2026-12-25 00:36 var/mobile/Library/LegacyHTML/locktimeX/script.js
+-rw-r--r-- 0/root         1849 2026-12-25 00:36 var/mobile/Library/LegacyHTML/locktimeX/style.css
 ##### tweaks/HideMyApps/packages/com.hidemyapps.tweak_1.0.0_iphoneos-arm.deb
  new Debian package, version 2.0.
- size 6990 bytes: control archive=403 bytes.
+ size 6984 bytes: control archive=401 bytes.
      387 bytes,    10 lines      control
  Package: com.hidemyapps.tweak
  Name: HideMyApps
@@ -62,27 +96,27 @@ drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader/Prefere
  Architecture: iphoneos-arm
  Version: 1.0.0
  Installed-Size: 172
-drwxr-xr-x 0/root            0 2026-12-25 00:35 .
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library/MobileSubstrate
-drwxr-xr-x 0/root            0 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries
--rwxr-xr-x 0/root       134496 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries/HideMyApps.dylib
--rw-r--r-- 0/root           93 2026-12-25 00:35 Library/MobileSubstrate/DynamicLibraries/HideMyApps.plist
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader/Preferences
-drwxr-xr-x 0/root            0 2026-12-25 00:33 Library/PreferenceLoader/Preferences/HideMyApps.bundle
--rw-r--r-- 0/root          625 2026-12-25 00:35 Library/PreferenceLoader/Preferences/HideMyApps.bundle/Root.plist
--rw-r--r-- 0/root          194 2026-12-25 00:35 Library/PreferenceLoader/Preferences/HideMyApps.bundle/entry.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:37 .
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate
+drwxr-xr-x 0/root            0 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries
+-rwxr-xr-x 0/root       134496 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/HideMyApps.dylib
+-rw-r--r-- 0/root           93 2026-12-25 00:37 Library/MobileSubstrate/DynamicLibraries/HideMyApps.plist
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences
+drwxr-xr-x 0/root            0 2026-12-25 00:36 Library/PreferenceLoader/Preferences/HideMyApps.bundle
+-rw-r--r-- 0/root          625 2026-12-25 00:37 Library/PreferenceLoader/Preferences/HideMyApps.bundle/Root.plist
+-rw-r--r-- 0/root          194 2026-12-25 00:37 Library/PreferenceLoader/Preferences/HideMyApps.bundle/entry.plist
 ===== BUILD LOG: ci-logs/DarkMode.log =====
 [1;31m> [1;3;39mMaking all for tweak DarkMode…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
-[0;32m==> [1;39mCompiling Tweak.xm (armv7)…[m
 [0;32m==> [1;39mCompiling Tweak.xm (armv7s)…[m
-[0;33m==> [1;39mLinking tweak DarkMode (armv7)…[m
-[0;34m==> [1;39mStripping DarkMode (armv7)…[m
+[0;32m==> [1;39mCompiling Tweak.xm (armv7)…[m
 [0;33m==> [1;39mLinking tweak DarkMode (armv7s)…[m
 [0;34m==> [1;39mStripping DarkMode (armv7s)…[m
+[0;33m==> [1;39mLinking tweak DarkMode (armv7)…[m
+[0;34m==> [1;39mStripping DarkMode (armv7)…[m
 [0;34m==> [1;39mMerging tweak DarkMode…[m
 [0;34m==> [1;39mSigning DarkMode…[m
 [1;31m> [1;3;39mMaking stage for tweak DarkMode…[m
@@ -92,12 +126,12 @@ dm.pl: building package `com.darkmode.tweak:iphoneos-arm' in `./packages/com.dar
 [1;31m> [1;3;39mMaking all for tweak HideMyApps…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
-[0;32m==> [1;39mCompiling Tweak.xm (armv7)…[m
-[0;33m==> [1;39mLinking tweak HideMyApps (armv7)…[m
-[0;34m==> [1;39mStripping HideMyApps (armv7)…[m
 [0;32m==> [1;39mCompiling Tweak.xm (armv7s)…[m
+[0;32m==> [1;39mCompiling Tweak.xm (armv7)…[m
 [0;33m==> [1;39mLinking tweak HideMyApps (armv7s)…[m
 [0;34m==> [1;39mStripping HideMyApps (armv7s)…[m
+[0;33m==> [1;39mLinking tweak HideMyApps (armv7)…[m
+[0;34m==> [1;39mStripping HideMyApps (armv7)…[m
 [0;34m==> [1;39mMerging tweak HideMyApps…[m
 [0;34m==> [1;39mSigning HideMyApps…[m
 [1;31m> [1;3;39mMaking stage for tweak HideMyApps…[m
@@ -107,104 +141,14 @@ dm.pl: building package `com.hidemyapps.tweak:iphoneos-arm' in `./packages/com.h
 [1;31m> [1;3;39mMaking all for tweak LegacyHTML…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
 [0;31m==> [1;39mPreprocessing Tweak.xm…[m
-[0;32m==> [1;39mCompiling Tweak.xm (armv7s)…[m
-[1mTweak.xm:26:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:26:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:26:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:27:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:27:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:27:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:28:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:28:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:28:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:29:109: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSString *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                            ^~~~~~~~~~~~~
-[0m[1mTweak.xm:29:110: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                             ^
-[0m[0;32m                                                                                                             __bridge 
-[0m[1mTweak.xm:29:121: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                                        ^
-[0m[0;32m                                                                                                                        CFBridgingRelease( )
-[0m4 errors generated.
-make[3]: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/instance/rules.mk:417: /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7s/Tweak.xm.87323bae.o] Error 1
-rm /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7s/Tweak.xm.mm
-make[2]: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/instance/library.mk:52: /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7s/LegacyHTML.dylib] Error 2
-make[2]: *** Waiting for unfinished jobs....
 [0;32m==> [1;39mCompiling Tweak.xm (armv7)…[m
-[1mTweak.xm:26:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:26:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:26:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:27:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:27:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:27:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:28:107: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSNumber *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                          ^~~~~~~~~~~~~
-[0m[1mTweak.xm:28:108: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                           ^
-[0m[0;32m                                                                                                           __bridge 
-[0m[1mTweak.xm:28:119: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-[0;1;32m                                                                                                                      ^
-[0m[0;32m                                                                                                                      CFBridgingRelease( )
-[0m[1mTweak.xm:29:109: [0m[0;1;31merror: [0m[1mcast of C pointer type 'CFPropertyListRef' (aka 'const void *') to Objective-C pointer type 'NSString *' requires a bridged cast[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                            ^~~~~~~~~~~~~
-[0m[1mTweak.xm:29:110: [0m[0;1;30mnote: [0muse __bridge to convert directly (no change in ownership)[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                             ^
-[0m[0;32m                                                                                                             __bridge 
-[0m[1mTweak.xm:29:121: [0m[0;1;30mnote: [0muse CFBridgingRelease call to transfer ownership of a +1 'CFPropertyListRef' (aka 'const void *') into ARC[0m
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
-[0;1;32m                                                                                                                        ^
-[0m[0;32m                                                                                                                        CFBridgingRelease( )
-[0m4 errors generated.
-make[3]: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/instance/rules.mk:417: /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7/Tweak.xm.0b5140b0.o] Error 1
-rm /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7/Tweak.xm.mm
-make[2]: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/instance/library.mk:52: /home/runner/work/toolsjb/toolsjb/tweaks/LegacyHTML/.theos/obj/armv7/LegacyHTML.dylib] Error 2
-make[1]: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/instance/library.mk:37: internal-library-all_] Error 2
-make: *** [/home/runner/work/toolsjb/toolsjb/theos/makefiles/master/rules.mk:146: LegacyHTML.all.tweak.variables] Error 2
+[0;33m==> [1;39mLinking tweak LegacyHTML (armv7)…[m
+[0;34m==> [1;39mStripping LegacyHTML (armv7)…[m
+[0;32m==> [1;39mCompiling Tweak.xm (armv7s)…[m
+[0;33m==> [1;39mLinking tweak LegacyHTML (armv7s)…[m
+[0;34m==> [1;39mStripping LegacyHTML (armv7s)…[m
+[0;34m==> [1;39mMerging tweak LegacyHTML…[m
+[0;34m==> [1;39mSigning LegacyHTML…[m
+[1;31m> [1;3;39mMaking stage for tweak LegacyHTML…[m
+od: write error: Broken pipe
+dm.pl: building package `com.legacyhtml.tweak:iphoneos-arm' in `./packages/com.legacyhtml.tweak_1.0.0_iphoneos-arm.deb'
