@@ -1,0 +1,9 @@
+Package: com.legacyhtml.tweak
+Name: LegacyHTML
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Xen HTML style widget engine for legacy iOS 9 (32-bit). Shows HTML/JS widgets such as locktimeX on the Lock Screen and Home Screen.
+Maintainer: toolsjb <toolsjb@localhost>
+Author: toolsjb
+Section: Tweaks
+Depends: firmware (>= 9.0), mobilesubstrate (>= 0.9.5000), preferenceloader

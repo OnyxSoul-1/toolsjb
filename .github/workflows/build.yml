@@ -1,0 +1,43 @@
+name: Build Legacy iOS Tweaks
+
+# Builds .deb packages for iOS 9 (32-bit / armv7) using Theos, set up via the
+# Randomblock1/theos-action (clones Theos + downloads the iOS SDKs from GitHub).
+# Runs on push to this branch (or main/master) and on manual dispatch.
+# Download the .deb files from the "Artifacts" section of the run.
+
+on:
+  push:
+    branches: [main, master, "arena/*"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Theos
+        uses: Randomblock1/theos-action@v1
+        with:
+          theos-dir: 'theos'
+          theos-sdks: 'https://github.com/theos/sdks'
+
+      - name: Build .deb packages
+        env:
+          THEOS: ${{ github.workspace }}/theos
+        run: |
+          for d in tweaks/*/; do
+            name="$(basename "$d")"
+            echo "==> Building $name"
+            ( cd "$d" && make package FINALPACKAGE=1 THEOS="$THEOS" )
+          done
+          echo "==> Built .deb files:"
+          find tweaks -name "*.deb" -exec ls -la {} \;
+
+      - name: Upload .deb artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-ios-tweaks-debs
+          path: "tweaks/*/.theos/_/*.deb"
+          if-no-files-found: warn

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>entry</key>
+    <string>Root.plist</string>
+    <key>label</key>
+    <string>DarkMode</string>
+    <key>bundle</key>
+    <string>com.darkmode.prefs</string>
+    <key>title</key>
+    <string>DarkMode</string>
+    <key>footerText</key>
+    <string>System-wide dark mode for iOS 9 (32-bit).</string>
+</dict>
+</plist>
