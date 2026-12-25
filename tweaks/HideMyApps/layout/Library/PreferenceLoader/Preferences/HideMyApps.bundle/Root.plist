@@ -2,54 +2,58 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>title</key>
-    <string>HideMyApps</string>
-    <key>items</key>
-    <array>
-        <dict>
-            <key>cell</key>
-            <string>PSGroupCell</string>
-            <key>label</key>
-            <string>Hidden apps</string>
-            <key>footerText</key>
-            <string>Type bundle IDs separated by commas. Find bundle IDs in the App Store URL or with a tool like AppInfo.</string>
-        </dict>
-        <dict>
-            <key>cell</key>
-            <string>PSSwitchCell</string>
-            <key>label</key>
-            <string>Enable</string>
-            <key>key</key>
-            <string>enabled</string>
-            <key>default</key>
-            <true/>
-            <key>PostNotification</key>
-            <string>com.hidemyapps.prefs</string>
-        </dict>
-        <dict>
-            <key>cell</key>
-            <string>PSTextFieldCell</string>
-            <key>label</key>
-            <string>Apps to hide</string>
-            <key>key</key>
-            <string>hiddenApps</string>
-            <key>default</key>
-            <string></string>
-            <key>placeholder</key>
-            <string>com.apple.tips,com.apple.mobilemail</string>
-            <key>isIPad</key>
-            <false/>
-            <key>PostNotification</key>
-            <string>com.hidemyapps.prefs</string>
-        </dict>
-        <dict>
-            <key>cell</key>
-            <string>PSGroupCell</string>
-            <key>label</key>
-            <string>Examples</string>
-            <key>footerText</key>
-            <string>Tips = com.apple.tips | Mail = com.apple.mobilemail | Maps = com.apple.Maps | News = com.apple.news</string>
-        </dict>
-    </array>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Type bundle IDs separated by commas. Find bundle IDs in the App Store URL or with a tool like AppInfo.</string>
+			<key>label</key>
+			<string>Hidden apps</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.hidemyapps.prefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.hidemyapps.prefs</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enable</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.hidemyapps.prefs</string>
+			<key>cell</key>
+			<string>PSTextFieldCell</string>
+			<key>default</key>
+			<string></string>
+			<key>defaults</key>
+			<string>com.hidemyapps.prefs</string>
+			<key>isIPad</key>
+			<false/>
+			<key>key</key>
+			<string>hiddenApps</string>
+			<key>label</key>
+			<string>Apps to hide</string>
+			<key>placeholder</key>
+			<string>com.apple.tips,com.apple.mobilemail</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Tips = com.apple.tips | Mail = com.apple.mobilemail | Maps = com.apple.Maps | News = com.apple.news</string>
+			<key>label</key>
+			<string>Examples</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>HideMyApps</string>
 </dict>
 </plist>
