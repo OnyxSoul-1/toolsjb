@@ -133,7 +133,7 @@ static void LHLockStateChanged(CFNotificationCenterRef center,
         NSString *state = (__bridge NSString *)object; // "1" locked, "0" unlocked
         if ([state isEqualToString:@"0"]) [mgr hideLockWidget];
         else                              [mgr showLockWidget];
-    } else if ([n isEqualToString:(__bridge NSString *)lhPrefsID]) {
+    } else if ([n isEqualToString:lhPrefsID]) {
         [mgr reload];
     }
 }

@@ -17,8 +17,8 @@ static NSString *dmPrefs  = @"com.darkmode.prefs";
 
 static void DMLoadPrefs(void) {
     CFPropertyListRef v;
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),     (CFStringRef)dmPrefs))) { dmEnabled     = [(NSNumber *)v boolValue]; CFRelease(v); }
-    if ((v = CFPreferencesCopyAppValue(CFSTR("backgrounds"),  (CFStringRef)dmPrefs))) { dmBackgrounds = [(NSNumber *)v boolValue]; CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),     (CFStringRef)dmPrefs))) { dmEnabled     = [(__bridge NSNumber *)v boolValue]; CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("backgrounds"),  (CFStringRef)dmPrefs))) { dmBackgrounds = [(__bridge NSNumber *)v boolValue]; CFRelease(v); }
 }
 
 static CGFloat DMLum(UIColor *c) {
