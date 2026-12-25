@@ -1,7 +1,7 @@
 name: Build Legacy iOS Tweaks
 
-# Builds .deb packages for iOS 9 (32-bit / armv7) using Theos, set up via the
-# Randomblock1/theos-action (clones Theos + downloads the iOS SDKs from GitHub).
+# Builds .deb packages for iOS 9 (32-bit / armv7) using Theos, set up from
+# scratch on a Linux runner (no Docker, no fragile third-party image).
 # Runs on push to this branch (or main/master) and on manual dispatch.
 # Download the .deb files from the "Artifacts" section of the run.
 
@@ -12,32 +12,80 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: the prebuilt Theos Linux toolchain targets Ubuntu 22.04 libs.
+    # ubuntu-latest (26.04) dropped libxml2.so.2, which breaks its clang.
+    runs-on: ubuntu-24.04
+    env:
+      THEOS: ${{ github.workspace }}/theos
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install build dependencies
+        run: |
+          available() { apt-cache policy "$1" 2>/dev/null | grep 'Candidate: [^(]' >/dev/null; }
+          LIBXML2=$(available libxml2 && echo libxml2 || echo libxml2-16)
+          GOLD=$(available binutils-gold && echo binutils-gold || true)
+          sudo apt-get update -qq
+          # shellcheck disable=SC2086
+          sudo apt-get install -y build-essential fakeroot rsync curl perl zip \
+            git $LIBXML2 $GOLD libncurses6 libtinfo6 libz3-dev libplist-utils xz-utils wget
+          # Toolchain host tools may need libxml2.so.2 even on newer Ubuntus.
+          LIBDIR=/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          if [ ! -e "$LIBDIR/libxml2.so.2" ] && [ -e "$LIBDIR/libxml2.so.16" ]; then
+            sudo ln -s libxml2.so.16 "$LIBDIR/libxml2.so.2"
+          fi
+
       - name: Set up Theos
-        uses: Randomblock1/theos-action@v1
-        with:
-          theos-dir: 'theos'
-          theos-sdks: 'https://github.com/theos/sdks'
+        run: |
+          set -e
+          # 1) Theos itself (shallow + submodules)
+          if [ ! -d "$THEOS/.git" ]; then
+            git clone --depth 1 --recursive https://github.com/theos/theos.git "$THEOS"
+          fi
+
+          # 2) Linux toolchain (prebuilt clang that includes ldid)
+          if ! find "$THEOS/toolchain" -name clang 2>/dev/null | grep -q .; then
+            TMP=$(mktemp -d)
+            curl -fsSL -o "$TMP/tc.tar.xz" \
+              https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu22.04.tar.xz
+            mkdir -p "$THEOS/toolchain"
+            tar -xf "$TMP/tc.tar.xz" -C "$THEOS/toolchain"
+            rm -rf "$TMP"
+          fi
+
+          # 3) iOS SDKs
+          if [ ! -e "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then
+            mkdir -p "$THEOS/sdks"
+            curl -fsSL -o /tmp/sdks.tar.gz https://github.com/theos/sdks/archive/refs/heads/master.tar.gz
+            TMP=$(mktemp -d)
+            tar -xzf /tmp/sdks.tar.gz -C "$TMP"
+            mv "$TMP"/sdks-master/*.sdk "$THEOS/sdks"/
+            rm -rf "$TMP" /tmp/sdks.tar.gz
+          fi
+
+          echo "==> Theos ready. SDKs:"; ls "$THEOS/sdks"
 
       - name: Build .deb packages
-        env:
-          THEOS: ${{ github.workspace }}/theos
         run: |
+          status=0
           for d in tweaks/*/; do
             name="$(basename "$d")"
             echo "==> Building $name"
-            ( cd "$d" && make package FINALPACKAGE=1 THEOS="$THEOS" )
+            if ( cd "$d" && make package FINALPACKAGE=1 THEOS="$THEOS" ); then
+              echo "    OK: $name"
+            else
+              echo "    FAILED: $name"
+              status=1
+            fi
           done
-          echo "==> Built .deb files:"
-          find tweaks -name "*.deb" -exec ls -la {} \;
+          echo "==> Built .deb files:"; find tweaks -name '*.deb' -exec ls -la {} \; || true
+          exit $status
 
       - name: Upload .deb artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: legacy-ios-tweaks-debs
-          path: "tweaks/*/.theos/_/*.deb"
+          path: "tweaks/*/packages/*.deb"
           if-no-files-found: warn
