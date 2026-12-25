@@ -97,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legacy-ios-tweaks-debs
-          path: "tweaks/*/.theos/_/*.deb"
+          path: "tweaks/*/packages/*.deb"
           if-no-files-found: warn
 
       # TEMPORARY diagnostics: commit clang checks + build logs back to the
