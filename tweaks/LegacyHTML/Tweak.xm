@@ -56,6 +56,16 @@ static NSNumber *LHQueryDeviceLocked(void) {
 
 #pragma mark - Widget window (Lock Screen only)
 
+// Touch-transparent window: never hit-tested and never key, so touches
+// always fall straight through to the lock screen / apps underneath.
+@interface LHWidgetWindow : UIWindow
+@end
+@implementation LHWidgetWindow
+- (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event { return NO; }
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event { return nil; }
+- (BOOL)canBecomeKeyWindow { return NO; }
+@end
+
 @interface LHWidgetManager : NSObject
 @property (nonatomic, strong) UIWindow *lockWindow;
 @property (nonatomic, strong) NSTimer *timer;
@@ -83,6 +93,7 @@ static NSNumber *LHQueryDeviceLocked(void) {
     wv.scrollView.scrollEnabled = NO;
     wv.scrollView.bounces = NO;
     wv.userInteractionEnabled = NO;
+    wv.scrollView.userInteractionEnabled = NO;
     wv.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     wv.scalesPageToFit = NO;
 
@@ -97,7 +108,7 @@ static NSNumber *LHQueryDeviceLocked(void) {
 }
 
 - (void)createLockWindow {
-    UIWindow *w = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+    UIWindow *w = [[LHWidgetWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     w.windowLevel = UIWindowLevelStatusBar + 1;
     w.userInteractionEnabled = NO;
     w.hidden = YES;
