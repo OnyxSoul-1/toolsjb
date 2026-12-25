@@ -23,10 +23,10 @@ static NSString  *lhPrefsID      = @"com.legacyhtml.prefs";
 
 static void LHLoadPrefs(void) {
     CFPropertyListRef v;
-    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(NSNumber *)v boolValue]; CFRelease(v); }
-    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(NSNumber *)v boolValue]; CFRelease(v); }
-    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(NSString *)v copy];        CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("enabled"),      (CFStringRef)lhPrefsID))) { lhEnabled    = [(__bridge NSNumber *)v boolValue]; CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("lockscreen"),   (CFStringRef)lhPrefsID))) { lhLockscreen = [(__bridge NSNumber *)v boolValue]; CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("homescreen"),   (CFStringRef)lhPrefsID))) { lhHomescreen = [(__bridge NSNumber *)v boolValue]; CFRelease(v); }
+    if ((v = CFPreferencesCopyAppValue(CFSTR("widgetFolder"), (CFStringRef)lhPrefsID))) { lhWidgetFolder = [(__bridge NSString *)v copy];        CFRelease(v); }
 }
 
 #pragma mark - Widget window
@@ -133,7 +133,7 @@ static void LHLockStateChanged(CFNotificationCenterRef center,
         NSString *state = (__bridge NSString *)object; // "1" locked, "0" unlocked
         if ([state isEqualToString:@"0"]) [mgr hideLockWidget];
         else                              [mgr showLockWidget];
-    } else if ([n isEqualToString:(__bridge NSString *)lhPrefsID]) {
+    } else if ([n isEqualToString:lhPrefsID]) {
         [mgr reload];
     }
 }
