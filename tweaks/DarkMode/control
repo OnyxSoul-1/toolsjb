@@ -1,0 +1,9 @@
+Package: com.darkmode.tweak
+Name: DarkMode
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: System-wide dark mode for legacy iOS 9 (32-bit). Darkens backgrounds and lightens text across all apps.
+Maintainer: toolsjb <toolsjb@localhost>
+Author: toolsjb
+Section: Tweaks
+Depends: firmware (>= 9.0), mobilesubstrate (>= 0.9.5000), preferenceloader

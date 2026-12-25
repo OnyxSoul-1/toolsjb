@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>entry</key>
+    <string>Root.plist</string>
+    <key>label</key>
+    <string>HideMyApps</string>
+    <key>bundle</key>
+    <string>com.hidemyapps.prefs</string>
+    <key>title</key>
+    <string>HideMyApps</string>
+    <key>footerText</key>
+    <string>Hide apps from the Home Screen on iOS 9 (32-bit).</string>
+</dict>
+</plist>
