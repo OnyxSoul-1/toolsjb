@@ -4,15 +4,24 @@ name: Build Legacy iOS Tweaks
 # scratch on a Linux runner (no Docker, no fragile third-party image).
 # Runs on push to this branch (or main/master) and on manual dispatch.
 # Download the .deb files from the "Artifacts" section of the run.
+#
+# TEMPORARY: the last step commits build diagnostics (clang checks + full
+# make logs) back to this branch as ci-diagnostics.txt, because the sandbox
+# cannot read GitHub's log storage. Remove that step once builds are green.
 
 on:
   push:
     branches: [main, master, "arena/*"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned: the prebuilt Theos Linux toolchain targets Ubuntu 22.04 libs.
+    # ubuntu-latest (26.04) dropped libxml2.so.2, which breaks its clang.
+    runs-on: ubuntu-24.04
     env:
       THEOS: ${{ github.workspace }}/theos
     steps:
@@ -21,9 +30,18 @@ jobs:
 
       - name: Install build dependencies
         run: |
+          available() { apt-cache policy "$1" 2>/dev/null | grep 'Candidate: [^(]' >/dev/null; }
+          LIBXML2=$(available libxml2 && echo libxml2 || echo libxml2-16)
+          GOLD=$(available binutils-gold && echo binutils-gold || true)
           sudo apt-get update -qq
+          # shellcheck disable=SC2086
           sudo apt-get install -y build-essential fakeroot rsync curl perl zip \
-            git libncurses6 libtinfo6 libz3-dev libplist-utils xz-utils wget
+            git $LIBXML2 $GOLD libncurses6 libtinfo6 libz3-dev libplist-utils xz-utils wget
+          # Toolchain host tools may need libxml2.so.2 even on newer Ubuntus.
+          LIBDIR=/usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          if [ ! -e "$LIBDIR/libxml2.so.2" ] && [ -e "$LIBDIR/libxml2.so.16" ]; then
+            sudo ln -s libxml2.so.16 "$LIBDIR/libxml2.so.2"
+          fi
 
       - name: Set up Theos
         run: |
@@ -33,8 +51,8 @@ jobs:
             git clone --depth 1 --recursive https://github.com/theos/theos.git "$THEOS"
           fi
 
-          # 2) Linux toolchain (prebuilt clang/swift that includes ldid)
-          if [ ! -e "$THEOS/toolchain/swift-5.8-ubuntu22.04" ]; then
+          # 2) Linux toolchain (prebuilt clang that includes ldid)
+          if ! find "$THEOS/toolchain" -name clang -type f 2>/dev/null | grep -q .; then
             TMP=$(mktemp -d)
             curl -fsSL -o "$TMP/tc.tar.xz" \
               https://github.com/kabiroberai/swift-toolchain-linux/releases/download/v2.3.0/swift-5.8-ubuntu22.04.tar.xz
@@ -43,8 +61,7 @@ jobs:
             rm -rf "$TMP"
           fi
 
-          # 3) iOS SDKs (only the ones we target). theos/sdks archive is large,
-          #    so download the full tarball once and keep every .sdk present.
+          # 3) iOS SDKs (only the ones we target)
           if [ ! -e "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then
             mkdir -p "$THEOS/sdks"
             curl -fsSL -o /tmp/sdks.tar.gz https://github.com/theos/sdks/archive/refs/heads/master.tar.gz
@@ -59,12 +76,18 @@ jobs:
 
       - name: Build .deb packages
         run: |
+          mkdir -p ci-logs
           status=0
           for d in tweaks/*/; do
             name="$(basename "$d")"
             echo "==> Building $name"
-            ( cd "$d" && make package FINALPACKAGE=1 THEOS="$THEOS" ) \
-              || { echo "!! $name FAILED to build"; status=1; }
+            if ( cd "$d" && make package FINALPACKAGE=1 THEOS="$THEOS" ) >"ci-logs/$name.log" 2>&1; then
+              echo "    OK: $name"
+            else
+              echo "    FAILED: $name (see ci-logs/$name.log)"
+              tail -n 15 "ci-logs/$name.log"
+              status=1
+            fi
           done
           echo "==> Built .deb files:"; find tweaks -name '*.deb' -exec ls -la {} \; || true
           exit $status
@@ -76,3 +99,32 @@ jobs:
           name: legacy-ios-tweaks-debs
           path: "tweaks/*/.theos/_/*.deb"
           if-no-files-found: warn
+
+      # TEMPORARY diagnostics: commit clang checks + build logs back to the
+      # branch so they can be read even where GitHub log storage is blocked.
+      - name: Save build diagnostics to branch (temporary)
+        if: always()
+        continue-on-error: true
+        env:
+          THEOS_DIR: ${{ env.THEOS }}
+        run: |
+          {
+            echo "=== CI diagnostics for run ${{ github.run_id }} ($(date -u)) ==="
+            echo "--- runner ---"; uname -a; head -2 /etc/os-release
+            echo "--- toolchain layout ---"; ls "$THEOS_DIR/toolchain" 2>&1
+            CLANG=$(find "$THEOS_DIR/toolchain" -name clang -type f 2>/dev/null | head -1)
+            echo "--- clang: $CLANG ---"
+            "$CLANG" --version 2>&1 | head -3
+            echo "--- missing libs for clang ---"; ldd "$CLANG" 2>&1 | grep "not found" || echo "(none)"
+            echo "--- sdks ---"; ls "$THEOS_DIR/sdks" 2>&1
+            echo "--- built .deb info ---"
+            for deb in $(find tweaks -name '*.deb' 2>/dev/null); do
+              echo "##### $deb"; dpkg-deb -I "$deb" 2>&1 | head -20; dpkg-deb -c "$deb" 2>&1 | head -25
+            done
+            for f in ci-logs/*.log; do echo "===== BUILD LOG: $f ====="; cat "$f"; done
+          } > ci-diagnostics.txt 2>&1
+          git config user.email "ci@toolsjb.local"
+          git config user.name "toolsjb-ci"
+          git add ci-diagnostics.txt
+          git commit -m "ci: build diagnostics for run ${{ github.run_id }} [skip ci]" || true
+          git push origin "HEAD:${{ github.ref_name }}" || true
