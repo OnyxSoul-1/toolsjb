@@ -2,42 +2,46 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>title</key>
-    <string>DarkMode</string>
-    <key>items</key>
-    <array>
-        <dict>
-            <key>cell</key>
-            <string>PSGroupCell</string>
-            <key>label</key>
-            <string>Dark mode (all apps)</string>
-            <key>footerText</key>
-            <string>iOS 9 has no native dark mode. This is a best-effort theme: some apps that draw their own colors may not be fully covered. Respring after toggling.</string>
-        </dict>
-        <dict>
-            <key>cell</key>
-            <string>PSSwitchCell</string>
-            <key>label</key>
-            <string>Enable</string>
-            <key>key</key>
-            <string>enabled</string>
-            <key>default</key>
-            <true/>
-            <key>PostNotification</key>
-            <string>com.darkmode.prefs</string>
-        </dict>
-        <dict>
-            <key>cell</key>
-            <string>PSSwitchCell</string>
-            <key>label</key>
-            <string>Darken backgrounds</string>
-            <key>key</key>
-            <string>backgrounds</string>
-            <key>default</key>
-            <true/>
-            <key>PostNotification</key>
-            <string>com.darkmode.prefs</string>
-        </dict>
-    </array>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>iOS 9 has no native dark mode. This is a best-effort theme: some apps that draw their own colors may not be fully covered. Respring after toggling.</string>
+			<key>label</key>
+			<string>Dark mode (all apps)</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.darkmode.prefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.darkmode.prefs</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enable</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.darkmode.prefs</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.darkmode.prefs</string>
+			<key>key</key>
+			<string>backgrounds</string>
+			<key>label</key>
+			<string>Darken backgrounds</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>DarkMode</string>
 </dict>
 </plist>

@@ -142,6 +142,10 @@ static void LHLockStateChanged(CFNotificationCenterRef center,
 
 %ctor {
     @autoreleasepool {
+        // Belt and braces: the filter plist already restricts us to
+        // SpringBoard, but never run in any other process (e.g. Settings).
+        if (![[[NSBundle mainBundle] bundleIdentifier] isEqualToString:@"com.apple.springboard"]) return;
+
         LHLoadPrefs();
         if (!lhEnabled) return;
 
@@ -154,7 +158,15 @@ static void LHLockStateChanged(CFNotificationCenterRef center,
         CFNotificationCenterAddObserver(nc, NULL, LHLockStateChanged,
             (__bridge CFStringRef)lhPrefsID, NULL, CFNotificationSuspensionBehaviorCoalesce);
 
-        [[LHWidgetManager shared] configure];
-        NSLog(@"[LegacyHTML] loaded (widget folder: %@)", lhWidgetFolder);
+        // Defer window/webview creation until SpringBoard has finished
+        // launching - creating UIWindows this early can destabilise it.
+        [[NSNotificationCenter defaultCenter]
+            addObserverForName:UIApplicationDidFinishLaunchingNotification
+            object:nil
+            queue:[NSOperationQueue mainQueue]
+            usingBlock:^(NSNotification *note) {
+                [[LHWidgetManager shared] configure];
+                NSLog(@"[LegacyHTML] loaded (widget folder: %@)", lhWidgetFolder);
+            }];
     }
 }

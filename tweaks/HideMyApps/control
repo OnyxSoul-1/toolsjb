@@ -1,6 +1,6 @@
 Package: com.hidemyapps.tweak
 Name: HideMyApps
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm
 Description: Hide apps from the Home Screen on legacy iOS 9 (32-bit). Configure a comma-separated list of bundle IDs in Settings.
 Maintainer: toolsjb <toolsjb@localhost>
