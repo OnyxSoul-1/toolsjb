@@ -72,6 +72,7 @@ static NSNumber *LHQueryDeviceLocked(void) {
 + (instancetype)shared;
 - (void)configure;
 - (void)createLockWindow;
+- (void)destroyLockWindow;
 - (void)syncVisibility;
 - (void)syncVisibilityLockedHint:(NSNumber *)hint;
 - (void)reload;
@@ -128,7 +129,7 @@ static NSNumber *LHQueryDeviceLocked(void) {
 
     if (!lhEnabled || !lhLockscreen) return;
 
-    [self createLockWindow];
+    // Window is created lazily by syncVisibility only while locked.
 
     // Safety net: re-check the real lock state twice a second so the
     // overlay can never get stuck on screen after unlocking.
@@ -145,16 +146,30 @@ static NSNumber *LHQueryDeviceLocked(void) {
 }
 
 // Main thread only. A nil hint means "ask SpringBoard for the real state".
+// The window only exists while locked: created on lock, destroyed on
+// unlock, so it can never cover the Home Screen, apps or Settings.
 - (void)syncVisibilityLockedHint:(NSNumber *)hint {
-    if (!lhEnabled || !lhLockscreen || !self.lockWindow) {
-        if (self.lockWindow) self.lockWindow.hidden = YES;
+    if (!lhEnabled || !lhLockscreen) {
+        [self destroyLockWindow];
         return;
     }
 
     NSNumber *locked = hint ?: LHQueryDeviceLocked();
-    if (!locked) return; // unknown state: keep whatever is on screen now
+    if (!locked) return; // unknown state: keep current setup
 
-    self.lockWindow.hidden = !locked.boolValue;
+    if (locked.boolValue) {
+        if (!self.lockWindow) [self createLockWindow];
+        self.lockWindow.hidden = NO;
+    } else {
+        [self destroyLockWindow];
+    }
+}
+
+- (void)destroyLockWindow {
+    if (self.lockWindow) {
+        [self.lockWindow removeFromSuperview];
+        self.lockWindow = nil;
+    }
 }
 
 - (void)reload {
