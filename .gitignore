@@ -1,0 +1,6 @@
+# Theos / CI build artifacts (never commit)
+.theos/
+packages/
+*.deb
+build-debs/
+_site/

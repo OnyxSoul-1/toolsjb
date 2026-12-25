@@ -20,20 +20,67 @@ GitHub is also where we **compile** it, so you don't need a Mac.
 All three are **Theos tweak projects** targeting `armv7`/`armv7s` (32-bit)
 with deployment target **iOS 9.3**.
 
-## Get the .deb files (no Mac needed)
+## Install with Cydia (easiest)
 
-The repo has a GitHub Actions workflow (`.github/workflows/build.yml`) that
-compiles all three tweaks in the cloud using Theos + Docker and uploads the
-`.deb` packages as **downloadable artifacts**.
+This repo is also a **Cydia source** (apt repository), published with GitHub
+Pages by the "Publish Cydia Repo" workflow (`.github/workflows/cydia-repo.yml`,
+which builds the tweaks and generates `Packages`/`Release` with
+`scripts/make_apt_repo.py`).
 
-1. Make sure this repo is pushed to GitHub (`OnyxSoul-1/toolsjb`). The workflow
-   runs automatically on push to this branch, or you can trigger it manually:
-   **Actions → "Build Legacy iOS Tweaks" → Run workflow**.
-2. When the run finishes, open the run and download the
-   **`legacy-ios-tweaks-debs`** artifact (a zip with three `.deb` files).
-3. Put the `.deb` files on your device (AirDrop / Dropbox / SSH) and install
-   them with **Filza** or **iFile** (tap the `.deb` → Install). A respring is
-   required after installing.
+**Add this source in Cydia:**
+
+```text
+https://onyxsoul-1.github.io/toolsjb/
+```
+
+1. In Cydia go to **Sources → Edit → Add**, paste the URL above, tap
+   **Add Source**, wait for it to finish, then tap **Return to Cydia**.
+2. Search for **LegacyHTML**, **HideMyApps**, or **DarkMode** and install.
+3. Respring after installing.
+
+> This is a small unsigned repo, so Cydia may show a signature warning —
+> that is normal and the packages still install.
+>
+> Maintainer one-time setup: in the GitHub repo go to
+> **Settings → Pages → Build and deployment → Source: GitHub Actions**, then
+> run **Actions → Publish Cydia Repo → Run workflow** once. After that the
+> link above is live (and stays live: every push rebuilds and republishes it).
+
+## Install with Filza (.deb files, no Cydia source needed)
+
+The "Build Legacy iOS Tweaks" workflow (`.github/workflows/build.yml`)
+compiles all three tweaks in the cloud using Theos and uploads the `.deb`
+packages as **downloadable artifacts**.
+
+1. Open the latest successful run:
+   **Actions → "Build Legacy iOS Tweaks"** on GitHub.
+2. Download the **`legacy-ios-tweaks-debs`** artifact (a zip with three
+   `.deb` files) and unzip it.
+3. Get the `.deb` files onto your iPad: **Dropbox**, AirDrop, iCloud Drive,
+   USB, or Filza's own Wi-Fi file sharing.
+4. In **Filza**, tap a `.deb` file → **Install** (top-right) → wait for it to
+   finish → **Done**. Repeat for each tweak.
+5. **Respring** (Cydia shows a "Restart SpringBoard" button after an
+   install, or just reboot the iPad).
+
+### Add LockTime26 (or any widget) with Filza
+
+Widgets like LockTime26 are plain HTML folders, not `.deb` packages, so
+Cydia can't install them — copy them with Filza:
+
+1. Unzip the LockTime26 download in Filza (tap the `.zip` → **Extract**).
+2. Open the inner widget folder — the one containing `index.html`
+   (for LockTime26 from GitHub that is
+   `LockTime26-main/var/mobile/Library/iWidgets/LockTime26/`).
+3. Tap the folder's **•••** menu → **Copy**. Go to
+   `/var/mobile/Library/LegacyHTML/` and **Paste**. (No folder there yet?
+   Tap **+** in Filza to create `LockTime26` first and copy the *files*
+   inside it instead.)
+4. Check the final path is
+   `/var/mobile/Library/LegacyHTML/LockTime26/index.html`, and that the
+   font files (`.ttf` / `.otf`) came along too.
+5. In **Settings → LegacyHTML**, set **Widget Folder** to `LockTime26`
+   (exact name) and respring.
 
 > Building locally (if you do have a Mac + Theos): `cd tweaks/LegacyHTML &&
 > make package && make install` (set `THEOS_DEVICE_IP` first).
