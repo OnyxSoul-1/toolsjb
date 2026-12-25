@@ -2,7 +2,7 @@
 # Builds a .deb that drops the locktimeX sample widget into
 # /var/mobile/Library/LegacyHTML/locktimeX/ and shows it on the Lock Screen.
 
-TARGET := iphone:clang:9.3
+TARGET := iphone:clang:12.4:9.3
 ARCHS := armv7 armv7s
 
 # Leave THEOS_DEVICE_IP empty for cloud builds (CI just runs `make package`).

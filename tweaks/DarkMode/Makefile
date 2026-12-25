@@ -1,7 +1,7 @@
 # DarkMode - system-wide dark mode for iOS 9 (32-bit / armv7)
 # Best-effort: uses UIAppearance + color hooks on public UIKit classes.
 
-TARGET := iphone:clang:9.3
+TARGET := iphone:clang:12.4:9.3
 ARCHS := armv7 armv7s
 
 THEOS_DEVICE_IP :=
